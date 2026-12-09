@@ -141,6 +141,7 @@
   .slider{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 28px 8px;scrollbar-width:none}
   .slider::-webkit-scrollbar{display:none}
   .slide{flex:0 0 90%;scroll-snap-align:center;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 8px 22px rgba(26,36,68,.08)}
+  .slide:only-child{flex-basis:100%}
   .slide img{width:100%;height:auto}
   .slide figcaption{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);padding:12px 14px}
   .slide figcaption b{color:var(--navy);font-family:Marcellus,serif;font-weight:400;letter-spacing:.06em}
@@ -378,12 +379,7 @@
         <img src="assets/case-1.jpg" alt="광대 부위 흑자 시술 전후 비교" width="1000" height="565" loading="lazy">
         <figcaption><span class="tag-area">광대</span><b>CASE 01</b> · 약 7개월 경과 · 시술 ○회</figcaption>
       </figure>
-      <figure class="slide">
-        <img src="assets/case-2.jpg" alt="이마 부위 흑자 시술 전후 비교" width="1000" height="565" loading="lazy">
-        <figcaption><span class="tag-area">이마</span><b>CASE 02</b> · 약 80일 경과 · 시술 ○회</figcaption>
-      </figure>
     </div>
-    <div class="dots" id="dots"><i class="on"></i><i></i></div>
     <p class="disclaim">※ 실제 내원 환자의 동의를 받아 게재한 사진입니다. 개인에 따라 결과 및 회복 기간이 다를 수 있으며, 시술 후 색소침착·홍반·딱지 등의 부작용이 발생할 수 있습니다. 의료진과 충분히 상담 후 결정하시기 바랍니다.</p>
   </section>
 
