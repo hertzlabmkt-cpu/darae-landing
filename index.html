@@ -39,6 +39,7 @@
 
   /* 상단 바 */
   .topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;padding:9px 0;color:#333}
+  .topbar[hidden]{display:none}
   .topbar img{height:16px}
   .topbar b{color:var(--sky)}
 
@@ -265,7 +266,7 @@
 <body>
 <div class="wrap">
 
-  <div class="topbar"><img src="assets/symbol-navy.png" alt="">최근 총 <b id="count">0</b>명이 상담신청을 완료했어요!</div>
+  <div class="topbar" id="topbar" hidden><img src="assets/symbol-navy.png" alt="">최근 총 <b id="count">0</b>명이 상담신청을 완료했어요!</div>
 
   <!-- 1. 히어로 -->
   <header class="hero">
@@ -504,10 +505,20 @@
   // ▼ 구글 Apps Script 배포 후 받은 웹앱 URL 을 붙여넣으세요 (https://script.google.com/macros/s/..../exec)
   const SHEET_ENDPOINT = '여기에_웹앱_URL';
 
-  // 상담 카운터 — ※ 실제 누적 상담 건수로 바꿔주세요
-  const TARGET = 402;
-  const countEl = document.getElementById('count');
-  let c = 0; const t = setInterval(()=>{ c += Math.ceil((TARGET-c)/8); countEl.textContent = c; if(c>=TARGET) clearInterval(t); }, 40);
+  // 상담 카운터 — 구글시트에 쌓인 실제 신청 건수를 불러와 표시
+  // 건수가 COUNT_MIN_SHOW 미만이거나 불러오지 못하면 상단 띠를 숨깁니다
+  const COUNT_MIN_SHOW = 10;
+  const countEl = document.getElementById('count'), topbar = document.getElementById('topbar');
+  let shownCount = 0;
+  function animateCount(target){
+    let c = 0; const t = setInterval(()=>{ c += Math.ceil((target-c)/8); countEl.textContent = c.toLocaleString(); if(c>=target) clearInterval(t); }, 40);
+  }
+  if (!SHEET_ENDPOINT.includes('여기에')) {
+    fetch(SHEET_ENDPOINT).then(r=>r.json()).then(d=>{
+      const n = Number(d && d.count);
+      if (Number.isFinite(n) && n >= COUNT_MIN_SHOW) { shownCount = n; topbar.hidden = false; animateCount(n); }
+    }).catch(()=>{});
+  }
 
   // 스크롤 등장 애니메이션
   const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target);} }),{threshold:.12});
@@ -568,6 +579,7 @@
       if (window.fbq) fbq('track','Lead');   // 메타 픽셀 전환
       formEl.reset(); document.querySelectorAll('.q').forEach(q=>q.classList.remove('bad'));
       document.getElementById('done').classList.add('on');
+      if (shownCount) countEl.textContent = (++shownCount).toLocaleString();
     } catch (err) {
       console.error(err);
       alert('일시적인 오류로 신청이 완료되지 않았습니다.\n잠시 후 다시 시도하시거나 031-353-3829로 전화 주세요.');
