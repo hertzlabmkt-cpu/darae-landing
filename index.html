@@ -357,17 +357,8 @@
         <div class="step reveal"><div class="n en">02</div><div><h4>멜라닌 색소에 에너지 집중</h4><p>에너지가 혈관으로 흩어지지 않고 흑자 속 색소에 집중되어, 붉음증·색소침착 가능성을 줄입니다.</p></div></div>
         <div class="step reveal"><div class="n en">03</div><div><h4>병변이 통째로 떨어져 나감</h4><p>여러 번 조금씩 흐리게 하는 방식이 아니라, 색소 병변을 한 번에 들어 올리듯 제거합니다.</p></div></div>
       </div>
-      <div class="peel reveal">
-        <figure><img src="assets/reepot-peel-1.jpg" alt="리팟 시술 직후 병변이 들뜬 모습" loading="lazy"><figcaption>시술 직후 들뜬 병변</figcaption></figure>
-        <figure><img src="assets/reepot-peel-2.jpg" alt="리팟 시술 후 병변이 떨어져 나가는 모습" loading="lazy"><figcaption>병변이 통째로 분리</figcaption></figure>
-      </div>
     </div>
 
-    <ul class="pros">
-      <li class="reveal"><span><b>적은 시술 횟수</b>로 짙은 흑자까지</span></li>
-      <li class="reveal"><span>접촉 쿨링으로 <b>통증·붉어짐 부담 ↓</b></span></li>
-      <li class="reveal"><span>일상 복귀가 빠른 <b>짧은 다운타임</b></span></li>
-    </ul>
     <div class="genuine reveal">
       <img src="assets/reepot-device.jpg" alt="리팟 핸드피스" loading="lazy">
       <p>다래한방병원 한방피부클리닉은<br><b>1회용 정품 팁과 전용 플루이드</b>를<br>재사용 없이 사용합니다.</p>
@@ -465,28 +456,6 @@
         <label><input type="checkbox" name="history" value="없음"><span>없음</span></label>
       </div>
     </div>
-    <div class="q" data-req="region">
-      <label class="t" for="region">거주지</label>
-      <select id="region" name="region">
-        <option value="">선택</option>
-        <option>경기 화성</option><option>경기 평택</option><option>경기 오산</option><option>경기 수원</option><option>경기 (기타)</option>
-        <option>서울</option><option>인천</option><option>충남</option><option>충북</option><option>대전</option><option>세종</option>
-        <option>강원</option><option>전북</option><option>전남</option><option>광주</option><option>경북</option>
-        <option>경남</option><option>대구</option><option>울산</option><option>부산</option><option>제주</option>
-      </select>
-      <p class="err">거주지를 선택해 주세요.</p>
-    </div>
-    <div class="q" data-req="age">
-      <label class="t">나이</label>
-      <div class="chips">
-        <label><input type="radio" name="age" value="30대 이하"><span>30대 이하</span></label>
-        <label><input type="radio" name="age" value="40대"><span>40대</span></label>
-        <label><input type="radio" name="age" value="50대"><span>50대</span></label>
-        <label><input type="radio" name="age" value="60대"><span>60대</span></label>
-        <label><input type="radio" name="age" value="70대 이상"><span>70대 이상</span></label>
-      </div>
-      <p class="err">나이를 선택해 주세요.</p>
-    </div>
     <div class="q" data-req="gender">
       <label class="t">성별</label>
       <div class="chips">
@@ -570,8 +539,6 @@
     const ok = {
       concern: f.getAll('concern').length>0,
       area: f.getAll('area').length>0,
-      region: !!f.get('region'),
-      age: !!f.get('age'),
       gender: !!f.get('gender'),
       name: (f.get('name')||'').trim().length>=2,
       phone: /^\d{7,8}$/.test(f.get('phone')||''),
@@ -584,7 +551,7 @@
     const p = f.get('phone');
     const data = {
       concern: f.getAll('concern'), area: f.getAll('area'), history: f.getAll('history'),
-      region: f.get('region'), age: f.get('age'), gender: f.get('gender'),
+      gender: f.get('gender'),
       name: f.get('name').trim(), phone: `${f.get('phone1')}-${p.slice(0,-4)}-${p.slice(-4)}`,
       marketing: !!f.get('marketing'), submittedAt: new Date().toISOString(),
       utm: Object.fromEntries(new URLSearchParams(location.search)),
