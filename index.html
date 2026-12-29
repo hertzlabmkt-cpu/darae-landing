@@ -439,29 +439,6 @@
       </div>
       <p class="err">하나 이상 선택해 주세요.</p>
     </div>
-    <div class="q" data-req="area">
-      <label class="t">고민 부위는 어디인가요?<small>(복수선택)</small></label>
-      <div class="chips">
-        <label><input type="checkbox" name="area" value="광대/관자놀이"><span>광대 / 관자놀이</span></label>
-        <label><input type="checkbox" name="area" value="볼/턱"><span>볼 / 턱</span></label>
-        <label><input type="checkbox" name="area" value="이마"><span>이마</span></label>
-        <label><input type="checkbox" name="area" value="눈가"><span>눈가</span></label>
-        <label><input type="checkbox" name="area" value="코"><span>코</span></label>
-        <label><input type="checkbox" name="area" value="기타"><span>기타</span></label>
-      </div>
-      <p class="err">하나 이상 선택해 주세요.</p>
-    </div>
-    <div class="q">
-      <label class="t">이전에 받아본 시술이 있으신가요?<small>(복수선택)</small></label>
-      <div class="chips">
-        <label><input type="checkbox" name="history" value="색소 레이저"><span>색소 레이저</span></label>
-        <label><input type="checkbox" name="history" value="토닝/미백"><span>토닝 / 미백</span></label>
-        <label><input type="checkbox" name="history" value="필러/보톡스"><span>필러 / 보톡스</span></label>
-        <label><input type="checkbox" name="history" value="리프팅"><span>리프팅</span></label>
-        <label><input type="checkbox" name="history" value="한방 피부치료"><span>한방 피부치료</span></label>
-        <label><input type="checkbox" name="history" value="없음"><span>없음</span></label>
-      </div>
-    </div>
     <div class="q" data-req="gender">
       <label class="t">성별</label>
       <div class="chips">
@@ -554,7 +531,6 @@
     const f = new FormData(formEl);
     const ok = {
       concern: f.getAll('concern').length>0,
-      area: f.getAll('area').length>0,
       gender: !!f.get('gender'),
       name: (f.get('name')||'').trim().length>=2,
       phone: /^\d{7,8}$/.test(f.get('phone')||''),
@@ -566,7 +542,7 @@
 
     const p = f.get('phone');
     const data = {
-      concern: f.getAll('concern'), area: f.getAll('area'), history: f.getAll('history'),
+      concern: f.getAll('concern'),
       gender: f.get('gender'),
       name: f.get('name').trim(), phone: `${f.get('phone1')}-${p.slice(0,-4)}-${p.slice(-4)}`,
       marketing: !!f.get('marketing'), submittedAt: new Date().toISOString(),
